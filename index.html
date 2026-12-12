@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Webfejlesztés kvíz – HTML, CSS, Bootstrap</title>
+<meta name="claude:search" content="Magyar nyelvű webfejlesztés-kvíz és ágazati (Airsoft vizsgafeladat) kvíz HTML, CSS és Bootstrap témában, ágazati alapvizsga szinten. Választható nehézség (könnyű, közepes, nehéz), vizsga és gyakorló mód, a háttérben hulló hóval. A végén elemzés és jegyzet magyarázza el a hibásan megválaszolt kérdéseket. Hasonló: gyakorlóteszt, tanulókártyás kvíz.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f3f5fb;--cd:#fff;--tx:#1b2232;--mu:#5c6579;--bd:#d8deec;--ac:#4f46e5;--on:#fff;--ok:#15803d;--okb:#dcfce7;--no:#b91c1c;--nob:#fee2e2;--sf:#eceffa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11131b;--cd:#1b1f2b;--tx:#e8ebf5;--mu:#98a2b8;--bd:#2e3446;--ac:#8c86ff;--on:#11131b;--ok:#4ade80;--okb:#12331d;--no:#f87171;--nob:#3a1717;--sf:#262b3b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11131b;--cd:#1b1f2b;--tx:#e8ebf5;--mu:#98a2b8;--bd:#2e3446;--ac:#8c86ff;--on:#11131b;--ok:#4ade80;--okb:#12331d;--no:#f87171;--nob:#3a1717;--sf:#262b3b;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.top{position:sticky;top:0;z-index:5;background:var(--cd);border-bottom:1px solid var(--bd);padding:10px 16px}
+.w{max-width:800px;margin:auto}
+.top .w{display:flex;justify-content:space-between;font-weight:700}
+#tm{font-variant-numeric:tabular-nums;color:var(--mu)}
+.bar{height:5px;background:var(--sf);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .25s}
+main{padding:20px 16px 60px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:22px;margin-bottom:16px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:12px 0 16px}
+h3{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);margin:20px 0 8px}
+.mu{color:var(--mu);margin:0}
+code{background:var(--sf);padding:1px 6px;border-radius:5px;font:14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:7px 16px}
+.chip.on{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600}
+.pri{background:var(--ac);color:var(--on);border:0;border-radius:10px;padding:12px 24px;font-weight:700}
+.sec{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:12px 20px}
+button:disabled{cursor:default}
+.meta{display:flex;justify-content:space-between;color:var(--mu);font-size:14px}
+.badge{background:var(--sf);border-radius:6px;padding:2px 10px;font-weight:600;color:var(--ac)}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin-top:10px}
+.opt:not(:disabled):hover{border-color:var(--ac)}
+.opt i{font-style:normal;font-weight:700;background:var(--sf);border-radius:6px;min-width:26px;text-align:center}
+.opt.sel{border-color:var(--ac);background:var(--sf)}
+.opt.ok{border-color:var(--ok);background:var(--okb)}
+.opt.bad{border-color:var(--no);background:var(--nob)}
+.fb{font-weight:700;margin:14px 0 0}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.map{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.mp{width:36px;height:34px;border-radius:7px;border:1px solid var(--bd);background:var(--cd);font-size:13px}
+.mp.dn{background:var(--sf);border-color:var(--ac)}.mp.ok{background:var(--okb);border-color:var(--ok)}.mp.bad{background:var(--nob);border-color:var(--no)}
+.mp.cur{outline:2px solid var(--ac);outline-offset:1px}
+.big{font-size:44px;font-weight:800;line-height:1.1;margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}
+.st{background:var(--sf);border-radius:10px;padding:12px;text-align:center}.st b{display:block;font-size:22px}
+.tb{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px}.tb span:first-child{width:80px}
+.tb .bar{flex:1;margin:0;height:10px}.tb .bar i{background:var(--ok)}
+.rv{border-top:1px solid var(--bd);padding-top:14px;margin-top:14px}
+.rv .opt{padding:8px 12px;margin-top:6px;font-size:15px}
+html:root:not([data-theme="light"]){--bg:#000;--cd:#0d0d0d;--tx:#f5f5f5;--mu:#8a8a8a;--bd:#232323;--ac:#fff;--on:#000;--ok:#4ade80;--okb:#0c1f13;--no:#f87171;--nob:#240d0d;--sf:#171717;color-scheme:dark}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 420px at 50% -120px,#262626,#000 70%) no-repeat,#000;letter-spacing:-.01em;min-height:100vh}
+.top{background:rgba(0,0,0,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #1c1c1c}
+.top .w span:first-child{letter-spacing:.16em;text-transform:uppercase;font-size:12px}
+.top .w span:first-child::before{content:"";display:inline-block;width:9px;height:9px;background:#fff;border-radius:50%;margin-right:10px}
+.card{border-radius:22px;background:linear-gradient(180deg,#121212,#0a0a0a);padding:30px;box-shadow:0 1px 0 #222 inset,0 30px 60px -40px #fff3}
+h1{font-size:clamp(36px,8vw,56px);line-height:1.02;letter-spacing:-.045em;font-weight:800;margin-bottom:12px}
+h2{font-size:21px;line-height:1.35;letter-spacing:-.02em;font-weight:600}
+h3{font-size:12px;letter-spacing:.14em;margin-top:26px}
+.chip{border-radius:999px;background:#0d0d0d;border-color:#2a2a2a;padding:9px 18px;transition:.15s}
+.chip:hover{border-color:#fff}
+.chip.on{background:#fff;color:#000;border-color:#fff}
+.pri{background:#fff;color:#000;border-radius:999px;padding:14px 30px;transition:.15s}
+.pri:hover{transform:translateY(-1px);box-shadow:0 10px 30px -10px #fff8}
+.sec{border-radius:999px;background:transparent;border:1px solid #333;padding:12px 22px;transition:.15s}
+.sec:not(:disabled):hover{border-color:#fff}
+.sec:disabled{opacity:.35}
+.opt{border-radius:14px;background:#0d0d0d;border-color:#262626;padding:15px 16px;transition:.15s}
+.opt:not(:disabled):hover{border-color:#fff;transform:translateX(3px)}
+.opt i{background:#1e1e1e;border-radius:8px;color:#fff}
+.opt.sel{background:#fff;color:#000;border-color:#fff}
+.opt.sel i{background:#000;color:#fff}
+.opt.sel code{background:#e4e4e4;color:#000}
+.opt.ok i{background:var(--ok);color:#000}
+.opt.bad i{background:var(--no);color:#000}
+.badge{background:#fff;color:#000;border-radius:999px;padding:2px 12px;font-size:12px;letter-spacing:.04em}
+.bar{height:3px}.bar i{background:#fff}
+.mp{border-radius:10px;background:#0d0d0d;color:inherit;border-color:#262626}
+.mp.dn{background:#fff;color:#000;border-color:#fff}
+.mp.cur{outline:2px solid #fff;outline-offset:2px}
+.big{font-size:clamp(56px,14vw,96px);letter-spacing:-.05em;font-weight:800}
+.st{background:#111;border:1px solid #222;border-radius:16px}
+.tb .bar{height:8px}.tb .bar i{background:#fff}
+code{background:#1e1e1e;color:#fff}
+.rv{border-top-color:#222}
+
+.nav{flex-wrap:wrap}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+.rt{display:flex;align-items:center}
+#sn{background:none;border:1px solid #2a2a2a;border-radius:999px;width:34px;height:28px;padding:0;margin-right:12px;line-height:1;transition:.15s}
+#sn:hover{border-color:#fff}#sn[aria-pressed=false]{opacity:.35}
+.tb span:first-child{width:135px;flex:none}
+.nt{border-left:3px solid var(--no);background:#0d0d0d;border-radius:0 14px 14px 0;padding:12px 16px;margin:12px 0}
+.nt.sk{border-left-color:var(--mu)}.nt h4{margin:0 0 6px;font-size:18px}.nt p{margin:6px 0}.nt .tp{color:var(--mu);font-size:15px}
+h1,h2,h3,h4,.top .w span:first-child,.big,.st b{color:#fff}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header class="top"><div class="w"><span>Webfejlesztés kvíz</span><div class="rt"><button id="sn" aria-pressed="true" aria-label="Hóesés be/ki" title="Hóesés be/ki">❄</button><span id="tm"></span></div></div><div class="w bar"><i id="pb"></i></div></header>
+<main class="w" id="app"></main>
+<script>
+var D={
+he:`html|az oldal gyökéreleme, minden más ebben van
+head|a dokumentum metaadatait tartalmazza, nem jelenik meg
+body|a dokumentum törzse, a látható elemek ebben vannak
+title|a böngészőlap címét adja meg
+h1|a legfontosabb szintű címsor
+p|bekezdés
+a|hivatkozás létrehozása
+img|kép beszúrása
+ul|felsorolásjeles lista
+ol|számozott lista
+li|listaelem
+table|táblázat
+tr|táblázatsor
+td|táblázat adatcellája
+th|táblázat fejléccellája
+form|űrlap, amely adatokat küld el
+input|beviteli mező
+button|kattintható gomb
+select|legördülő lista
+textarea|többsoros szövegbeviteli mező
+label|beviteli mezőhöz tartozó felirat
+br|sortörés
+hr|vízszintes elválasztóvonal
+div|általános blokkszintű tároló
+span|általános soron belüli (inline) tároló
+nav|navigációs hivatkozások csoportja
+header|bevezető rész, például logó és cím helye
+footer|záró rész, például elérhetőség és szerzői jog helye
+main|az oldal fő szemantikus tartalmi területe
+section|tematikus egység, például egy fejezet
+article|önállóan is értelmezhető tartalom, például hírcikk
+aside|kiegészítő, oldalsó tartalom`,
+ha:`href|a hivatkozás célcímét adja meg
+src|a beágyazott kép vagy média forrásfájlja
+alt|a kép helyettesítő szövege
+class|osztálynév, több elemen is használható
+id|egyedi azonosító, laponként csak egyszer szerepelhet
+style|beágyazott (inline) CSS
+type|az input mező típusát határozza meg
+name|az űrlapmező neve az elküldött adatban
+placeholder|halvány súgószöveg az üres mezőben
+required|a mezőt kötelező kitölteni
+disabled|letiltja az elem használatát
+target|megadja, hol nyíljon meg a hivatkozás
+lang|az oldal vagy elem nyelve
+colspan|a cella hány oszlopon nyúljon át
+rowspan|a cella hány soron nyúljon át
+value|a mező alapértelmezett vagy elküldött értéke`,
+cp:`color|a szöveg színe
+background-color|az elem háttérszíne
+font-size|a betűméret
+font-family|a betűtípus
+font-weight|a betűvastagság
+text-align|a szöveg vízszintes igazítása
+text-decoration|a szöveg aláhúzása vagy áthúzása
+line-height|a sorköz magassága
+margin|az elem külső térköze
+padding|az elem belső térköze
+border|az elem szegélye
+border-radius|a sarkok lekerekítése
+width|az elem szélessége
+height|az elem magassága
+display|az elem megjelenítési módja
+position|az elem pozicionálási módja
+float|az elem balra vagy jobbra úsztatása
+overflow|mi történjen a doboznál hosszabb tartalommal
+opacity|az elem átlátszósága
+z-index|az egymást fedő elemek rétegsorrendje
+box-shadow|az elem árnyéka
+flex-direction|a flex elemek fő iránya
+justify-content|a flex elemek igazítása a főtengely mentén
+align-items|a flex elemek igazítása a keresztirányú tengely mentén
+gap|a rács vagy flex elemek közötti távolság
+background-image|háttérkép megadása
+cursor|az egérmutató alakja
+transition|a változások animált átmenete
+text-transform|nagybetűssé vagy kisbetűssé alakítás
+visibility|az elem láthatósága úgy, hogy a helye megmarad`,
+co:`.nev|az adott osztályú elemekre vonatkozó szelektor
+#nev|az adott azonosítójú elemre vonatkozó szelektor
+*|minden elemre vonatkozó szelektor
+a:hover|a hivatkozásra vonatkozik, amikor fölé visszük az egeret
+:first-child|a szülő első gyermekére vonatkozó szelektor
+div p|a div belsejében lévő összes p elemre vonatkozik
+div > p|a div közvetlen gyermekeként szereplő p elemekre vonatkozik
+h1, h2|mindkét elemtípusra egyszerre vonatkozó szelektor
+@media|a kijelző jellemzőitől függő szabályok megadása
+!important|a deklarációt minden más fölé emeli
+/* */|CSS megjegyzés
+rem|a gyökérelem betűméretéhez viszonyított mértékegység
+em|a szülő betűméretéhez viszonyított mértékegység
+px|rögzített, képpontban megadott méret
+%|a szülő méretéhez viszonyított érték
+vw|a nézetablak szélességének százaléka
+vh|a nézetablak magasságának százaléka
+:root|a dokumentum gyökéreleme, itt szokás CSS változót megadni
+var(--szin)|CSS változó értékének felhasználása
+rgb(255, 0, 0)|piros szín megadása
+#fff|fehér szín rövid hexa jelölése
+auto|a böngésző számolja ki az értéket`,
+bs:`container|középre igazított, reszponzív szélességű tároló
+container-fluid|tároló, amely mindig a teljes képernyőszélességet használja
+row|az oszlopokat tartalmazó sor
+col|egyenlő szélességű, automatikus oszlop
+col-md-6|oszlop, amely közepes képernyőtől a sor felét tölti ki
+col-12|oszlop, amely a teljes sort kitölti
+btn|alap gombstílus
+btn-primary|kék elsődleges gomb
+btn-danger|piros, veszélyt jelző gomb
+btn-success|zöld, sikert jelző gomb
+text-center|középre igazított szöveg
+text-end|jobbra igazított szöveg
+fw-bold|félkövér szöveg
+text-uppercase|csupa nagybetűs szöveg
+bg-dark|sötét háttérszín
+text-white|fehér szövegszín
+p-3|belső térköz az elem minden oldalán
+mt-4|felső külső térköz
+mx-auto|vízszintes középre igazítás automatikus margóval
+d-none|elrejti az elemet
+d-flex|flex elrendezés bekapcsolása
+justify-content-center|a flex elemek vízszintes középre igazítása
+navbar|navigációs sáv
+card|kártya komponens szegéllyel és tartalommal
+alert|figyelmeztető üzenetdoboz
+table|alap Bootstrap táblázatstílus
+form-control|teljes szélességű, formázott beviteli mező
+img-fluid|a képet a szülő szélességéhez igazítja
+rounded|lekerekített sarkok
+shadow|árnyék az elem körül`};
+var G=[['HTML','he','Mire szolgál a {i} HTML elem?','Melyik HTML elem felel ezért: „{m}”?'],
+['HTML','ha','Mire szolgál a {i} HTML attribútum?','Melyik HTML attribútum felel ezért: „{m}”?'],
+['CSS','cp','Mit állít be a {i} CSS tulajdonság?','Melyik CSS tulajdonság felel ezért: „{m}”?'],
+['CSS','co','Mit jelent a CSS-ben: {i}?','Melyik CSS kifejezés jelentése: „{m}”?'],
+['Bootstrap','bs','Mit csinál a Bootstrap {i} osztálya?','Melyik Bootstrap osztály felel ezért: „{m}”?']];
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/`([^`]+)`/g,'<code>$1</code>')}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var AG=`1|1/a|Hogyan állítod be a karakterkódolást utf-8-ra?|~<meta charset="utf-8">~|~<html charset="utf-8">~|~<meta lang="utf-8">~|~<title charset="utf-8">~|A karakterkódolást a head-ben lévő ~meta~ elem ~charset~ attribútuma adja meg.
+1|1/b|Melyik elemen adod meg az oldal nyelvét?|~<html lang="hu">~|~<head lang="hu">~|~<meta lang="hu">~|~<title lang="hu">~|A ~lang~ attribútum a gyökérelemre, az ~html~ elemre kerül.
+1|2|Melyik elem szövege jelenik meg a böngészőfülön?|~<title>Airsoft</title>~|~<h1>Airsoft</h1>~|~<header>Airsoft</header>~|~<p>Airsoft</p>~|A böngészőlap címét a head-ben lévő ~title~ elem adja meg.
+2|3|Melyik sorrend helyes a stíluslapok csatolásánál?|Felül a bootstrap.css, alul a style.css|Felül a style.css, alul a bootstrap.css|A sorrend mindegy|Csak a style.css-t kell csatolni|Ami később szerepel, az felülírhatja a korábbit. A saját style.css-nek alul kell lennie, hogy felül tudja bírálni a Bootstrapet.
+1|4|Melyik CSS állítja be az egész oldal háttérképét?|~body{background-image:url("hatter.jpg");}~|~body{background-color:url("hatter.jpg");}~|~body{image:hatter.jpg;}~|~html{src:url("hatter.jpg");}~|A háttérkép a ~background-image~ tulajdonsággal adható meg, ~url()~ értékkel. A ~background-color~ csak színt fogad el.
+2|5|Melyik szelektor választja ki az „oldal” azonosítójú elemet?|~#oldal~|~.oldal~|~oldal~|~*oldal~|Azonosítóra ~#~, osztályra ~.~ jellel hivatkozunk. A jel nélküli név elemnevet jelentene.
+2|5/a|Mit jelent az ~rgba(0, 0, 0, 0.25)~ negyedik száma?|Az alfa csatorna: 0 teljesen átlátszó, 1 teljesen fedő|A kék szín árnyalata|A fényerő százalékban|A színmélység bitben|Az rgba az rgb színmodell kiegészítése átlátszósággal, az utolsó érték 0 és 1 között van. Figyelj a feladat szövegére: a 25%-os fedettség 0.25, a 25%-os átlátszóság 0.75.
+3|5/b|Melyik CSS adja meg a külső margót: felül 100px, jobbra és balra 50px?|~margin-top:100px; margin-left:50px; margin-right:50px;~|~padding-top:100px; padding-left:50px; padding-right:50px;~|~margin:100px 50px;~|~margin:50px 100px;~|A ~margin:100px 50px~ két értéke függőlegesen és vízszintesen érvényes, tehát az alsó margót is 100px-re állítaná. A feladat csak a felsőt kéri, ezért oldalanként kell megadni.
+1|5/c|Melyik adja meg a belső margót mind a négy oldalon 50px-re?|~padding:50px;~|~margin:50px;~|~border:50px;~|~spacing:50px;~|A belső margó a ~padding~, a külső a ~margin~.
+1|6/a|Melyik CSS teszi a címsort fehérre, középre igazítottra és aláhúzottra?|~color:white; text-align:center; text-decoration:underline;~|~background:white; text-align:center; text-decoration:underline;~|~color:white; align:center; text-decoration:underline;~|~color:white; text-align:center; font-style:underline;~|color = betűszín, text-align = vízszintes igazítás, text-decoration = aláhúzás. A font-style a dőlt stílust állítja.
+2|6/b|A 2-es szintű címsorra csak fehér színt kell beállítani. Melyik szabály jó?|~h2{color:white;}~|~h2{background:white;}~|~h2{text-color:white;}~|~h2{font:white;}~|A betűszín a ~color~ tulajdonság. Nincs ~text-color~ tulajdonság.
+2|7|Melyik CSS ad a bekezdéseknek sorkizárt igazítást és 18 px-es betűméretet?|~p{text-align:justify; font-size:18px;}~|~p{text-align:justified; font-size:18px;}~|~p{text-align:justify; font-size:18;}~|~p{align:justify; font-size:18px;}~|Az érték ~justify~ (nem justified), és a méret mértékegység nélkül nem érvényes.
+2|8|Melyik kód szúrja be helyesen a képet alternatív szöveggel és azonosítóval?|~<img src="airsoft-1.jpg" alt="airsoft csapat" id="csapat">~|~<img href="airsoft-1.jpg" alt="airsoft csapat" id="csapat">~|~<img src="airsoft-1.jpg" title="airsoft csapat" id="csapat">~|~<image src="airsoft-1.jpg" alt="airsoft csapat" id="csapat">~|src = forrásfájl, alt = helyettesítő szöveg, id = azonosító. Az img elemnek nincs záró párja.
+3|8/a|Melyik CSS tartja meg a kép arányait 400px szélesség mellett?|~width:400px; height:auto;~|~width:400px; height:400px;~|~width:50%; height:400px;~|~width:400px; max-height:auto;~|A ~height:auto~ az eredeti arány szerint számolja a magasságot.
+2|8/a|Mit jelent a ~max-width:50%~ szabály?|A kép legfeljebb a szülő szélességének felét foglalhatja el|A kép pontosan a szülő felét tölti ki|A kép legalább 50 px széles|A kép magassága legfeljebb 50%|A ~max-width~ felső korlát: a kép 400px széles, de a szülő felénél nem lehet szélesebb.
+1|8/b|Melyik tulajdonsággal úsztatod jobbra a képet, hogy a bekezdés körbefolyja?|~float:right;~|~text-align:right;~|~position:right;~|~align:right;~|A ~float~ az elemet oldalra úsztatja, a szöveg körbefolyja. A ~text-align~ csak a tartalmat igazítja a dobozon belül.
+1|8/c|Melyik adja meg a kép bal oldali külső margóját 25px-re?|~margin-left:25px;~|~padding-left:25px;~|~left:25px;~|~border-left:25px;~|A külső margó a ~margin~, a ~padding~ belső térköz.
+2|8/d|Melyik CSS ad fehér, 6px vastag, szaggatott szegélyt?|~border:6px dashed white;~|~border:6px dotted white;~|~border:6px solid white;~|~border:6px double white;~|dashed = szaggatott (vonalkák), dotted = pontozott, solid = folytonos, double = dupla vonal.
+1|9|Melyik tulajdonság-érték pár tesz egy szöveget félkövérré?|~font-weight:bold;~|~font-style:bold;~|~text-weight:bold;~|~text-decoration:bold;~|A vastagságot a ~font-weight~ állítja. A ~font-style~ a dőlt (italic) stílushoz tartozik.
+2|10|Az évszámok közös osztálya ~ev~. Melyik szabály dönti meg őket?|~.ev{font-style:italic;}~|~#ev{font-style:italic;}~|~.ev{font-weight:italic;}~|~ev{font-style:italic;}~|Az osztályra ponttal hivatkozunk (~.ev~), a dőlt stílus a ~font-style:italic~. Az azonosító (#) laponként csak egyszer szerepelhet, ezért több elemhez osztályt használunk.
+1|11|Melyik elem hoz létre számozatlan felsorolást?|~<ul>~|~<ol>~|~<li>~|~<table>~|ul = unordered list (számozatlan), ol = ordered list (számozott), li = a lista egy eleme.
+2|11/a|Melyik Bootstrap osztállyal állítod be a betűméretet?|~fs-5~|~fw-5~|~text-5~|~font-5~|Az ~fs-*~ osztályok a betűméretet adják (fs-1 a legnagyobb, fs-6 a legkisebb), az ~fw-*~ a vastagságot.
+2|12/a|Melyik elemmel készítesz fejléc cellát a táblázatban?|~<th>~|~<td>~|~<tr>~|~<caption>~|A th a fejléc cella, a td az adatcella, a tr egy sort jelent.
+3|12/b|Hová kell tenni a ~table-responsive~ osztályt, hogy a táblázat kis kijelzőn görgethető legyen?|A táblázatot körülvevő ~div~-re|Közvetlenül a ~table~ elemre|A ~body~ elemre|A táblázat első ~tr~ sorára|A table-responsive-nak egy burkoló div-en kell lennie, ez adja a vízszintes görgetést kis képernyőn.
+2|12/c|Mely Bootstrap osztályok adják a táblázat alapstílusát és a sötét változatot?|~table~ és ~table-dark~|~table~ és ~table-black~|~tbl~ és ~tbl-dark~|~table-responsive~ és ~table-dark~|A ~table~ az alap, a ~table-dark~ a sötét téma. A ~table-responsive~ csak a görgethetőséget adja.
+2|13|Melyik osztály jelöli a Bootstrap slider (carousel) elsőként látható diáját?|~active~|~current~|~visible~|~first~|A ~carousel-item~ elemek közül az látszik először, amelyiken az ~active~ osztály van.
+3|13/a|A slider 2. képe legyen slider3-airsoft.jpg. Mit módosítasz a HTML-ben?|A 2. ~carousel-item~ képének ~src~ attribútumát|Az ~active~ osztályt|A ~class~ attribútumot a slider elemen|A ~alt~ attribútumot|A kép forrását az ~img~ elem ~src~ attribútuma adja meg, a slide-ok sorrendjét a HTML-beli sorrend határozza meg.
+3|14/a|Kis eszközön minden oszlop új sorba kerül, teljes szélességben. Melyik osztály?|~col-12~|~col-6~|~col-4~|~col-sm-6~|A rács 12 oszlopos: a ~col-12~ a teljes sort kitölti, előtag nélkül minden méretre érvényes.
+3|14/b|Közepes eszközön az első két oszlop fele-fele, a harmadik teljes sort tölt ki. Melyik osztálykészlet jó?|Az első kettőn ~col-md-6~, a harmadikon ~col-12~|Mindhárom oszlopon ~col-md-6~|Mindhárom oszlopon ~col-md-4~|Az elsőn ~col-6~, a másodikon ~col-md-12~|A fele = 6 oszlop (~col-md-6~), a teljes sor = 12 (~col-12~). Ha mindhárom ~col-md-6~ lenne, a harmadik is csak félszéles lenne.
+3|14/c|Nagy eszközön három oszlop egy sorban 1/3, 1/3, 1/3 arányban. Melyik osztály?|~col-lg-4~|~col-lg-3~|~col-lg-6~|~col-lg-12~|12 : 3 = 4, tehát oszloponként 4 egység kell. A ~col-lg-3~ negyedeket adna.
+2|14|Melyik a Bootstrap töréspontok sorrendje kicsitől a nagyobb felé?|sm, md, lg, xl, xxl|xxl, xl, lg, md, sm|md, sm, lg, xl, xxl|sm, lg, md, xl, xxl|A töréspontok előtagjai: sm, md, lg, xl, xxl. A ~col-md-*~ a közepes mérettől felfelé érvényes.
+1|15|Melyik attribútummal nyílik meg a link új lapon?|~target="_blank"~|~target="_new_page"~|~href="_blank"~|~open="new"~|A ~target="_blank"~ új lapon (ablakban) nyitja meg a hivatkozást.
+2|15/a|Melyik kód készít helyes, új lapon megnyíló linket infoalapvizsga.hu felirattal?|~<a href="https://infoalapvizsga.hu" target="_blank">infoalapvizsga.hu</a>~|~<a src="https://infoalapvizsga.hu" target="_blank">infoalapvizsga.hu</a>~|~<link href="https://infoalapvizsga.hu" target="_blank">infoalapvizsga.hu</link>~|~<a href="https://infoalapvizsga.hu" target="blank">infoalapvizsga.hu</a>~|A hivatkozás az ~a~ elem ~href~ attribútumával készül (nem ~src~). A target értéke aláhúzásjellel kezdődik: ~_blank~.
+3|16|Mi a helyes sorrend a link-állapotok CSS szabályainál?|~a:link~, ~a:visited~, ~a:hover~, ~a:active~|~a:hover~, ~a:link~, ~a:visited~, ~a:active~|~a:active~, ~a:hover~, ~a:visited~, ~a:link~|~a:visited~, ~a:link~, ~a:active~, ~a:hover~|LVHA-sorrend (Link, Visited, Hover, Active). Ha a hover a link elé kerülne, a később írt szabály felülírná, és a hover hatástalan lenne.
+2|16/a|Melyik szabály állítja a még nem meglátogatott linkeket fehérre?|~a:link{color:white;}~|~a:visited{color:white;}~|~a:hover{color:white;}~|~a:new{color:white;}~|Az ~a:link~ a még nem látogatott hivatkozásokra vonatkozik, az ~a:visited~ a már meglátogatottakra.
+2|16/b|Melyik szabály állítja a már meglátogatott linkeket rgb(218, 218, 218) színűre?|~a:visited{color:rgb(218, 218, 218);}~|~a:link{color:rgb(218, 218, 218);}~|~a:active{color:rgb(218, 218, 218);}~|~a:visited{background:rgb(218, 218, 218);}~|A meglátogatott linkek állapota ~a:visited~. A szín a ~color~, nem a ~background~ tulajdonság.
+1|16/c|Melyik szelektor vonatkozik arra a linkre, amely fölött éppen az egér van?|~a:hover~|~a:active~|~a:link~|~a:visited~|A ~hover~ az egér fölé vitelkor, az ~active~ az éppen történő kattintáskor érvényes.
+2|16/d|Melyik pszeudoosztály vonatkozik a linkre, amikor éppen rákattintanak?|~a:active~|~a:hover~|~a:visited~|~a:click~|Az ~a:active~ a lenyomott egérgomb állapota. Nincs ~:click~ pszeudoosztály.
+1|16/e|Milyen színt ad az rgb(218, 218, 218)?|Nagyon világos szürkét|Fehéret|Pirosat|Sötétszürkét|Az rgb értékei 0–255 között vannak. Három egyforma szám szürkét ad, a 218 közel van a 255-höz (fehér), ezért világos. A piros rgb(255, 0, 0).
+3|17|Melyik szabály adja a ~ikon~ azonosítójú kép szélességét 50px-re, a magasságot arányosan?|~#ikon{width:50px; height:auto;}~|~.ikon{width:50px; height:auto;}~|~#ikon{width:50px; height:50px;}~|~#ikon{width:50px; ratio:auto;}~|A feladat azonosítót kér, tehát ~#ikon~ szelektor kell (nem ~.ikon~). A magasság ~auto~, így az arány megmarad.
+3|17/b|Mivel jelenítheted meg középen az 50px-es képet a saját oszlopában?|~display:block; margin:0 auto;~|~margin:0 auto;~ (egyedül)|~float:center;~|~position:center;~|Az ~img~ alapból inline elem, ezért a ~margin:auto~ rajta önmagában nem központosít. Blokká kell tenni (~display:block~), vagy a szülőre ~text-align:center~ kell.
+2|18|Melyik Bootstrap osztály teszi reszponzívvá a képet?|~img-fluid~|~img-responsive~|~img-resize~|~rounded~|Az ~img-fluid~ beállítja a ~max-width:100%~ és ~height:auto~ értéket, így a kép a szülőhöz igazodik. Az ~img-responsive~ a régi Bootstrap 3 osztálya.
+2|19|Mi a HTML- és CSS-validátor célja?|Megállapítja, hogy a kód megfelel-e a szabványnak, és megmutatja a hibákat|Az oldal betöltési sebességét méri|Automatikusan kisebbre tömöríti a kódot|A kereső-optimalizálást (SEO) végzi|A validátor a szintaktikai és szabványnak való megfelelési hibákat jelzi, javítani neked kell.
+1|19/a|Milyen néven mentsd el a HTML-ellenőrzés képernyőképét?|htmlvalidator.jpg|html_validator.png|validator.jpg|html.jpg|Pontosan a feladatban megadott fájlnevet kell használni (htmlvalidator.jpg), a megadott mappába mentve. A CSS-hez a cssvalidator.jpg tartozik.`;
+var DDA={konnyu:'Csak az alapkérdések: karakterkódolás, címsorok, szegély, lista, link.',kozepes:'Alap- és közepes kérdések.',nehez:'A nehezebb, csapdás kérdések: link-sorrend, rácsosztályok, középre igazítás, szelektorok.'};
+function A(){return cfg.set=='agazati'}
+function genA(d){var lo=d=='nehez'?2:1,hi=d=='konnyu'?1:d=='kozepes'?2:3;
+return AG.trim().split('\n').map(function(l){var p=l.replace(/~/g,'`').split('|');
+return{l:+p[0],t:'Ágazati',q:p[2],d:0,x:{i:p[1]+'. pont',g:p[1].split('/')[0]+'. pont',m:p[7],k:'ag'},o:shuf([{t:p[3],c:1}].concat([4,5,6].map(function(i){return{t:p[i],c:0}})))}}).filter(function(q){return q.l>=lo&&q.l<=hi})}
+function qs(){return A()?genA(cfg.diff):gen(cfg.diff)}
+var P=[],KL={ag:'Ágazati feladat',he:'HTML elem',ha:'HTML attribútum',cp:'CSS tulajdonság',co:'CSS szelektor/érték',bs:'Bootstrap'},DN={konnyu:'könnyű',kozepes:'közepes',nehez:'nehéz'},
+DD={konnyu:'3 válaszlehetőség, csak „mit jelent?” típusú kérdések, a rossz válaszok bármelyik témakörből jöhetnek.',kozepes:'4 válaszlehetőség, mindkét irányú kérdés („mit jelent?” és „melyik felel ezért?”), a rossz válaszok ugyanabból a témából.',nehez:'5 válaszlehetőség, mindkét irányú kérdés, és a rossz válaszok a helyeshez leghasonlóbbak, ezért könnyű összekeverni őket.'};
+var T=`margin;padding;border|Kívülről befelé: margin (külső tér), border (keret), padding (belső tér), majd a tartalom.
+class;id;.nev;#nev|A class több elemen is használható, az id laponként csak egyszer. CSS-ben: .osztaly és #azonosito.
+em;rem;px;%;vw;vh|px fix; % a szülőhöz; em a szülő betűméretéhez; rem a gyökérelem betűméretéhez; vw és vh a nézetablakhoz viszonyít.
+display;visibility;opacity|visibility:hidden elrejt, de a hely megmarad; display:none a helyet is felszabadítja; az opacity csak átlátszóvá teszi.
+ul;ol;li|ul = felsorolásjeles, ol = számozott (ordered). Mindkettő elemei li-k.
+th;td;tr;table|A table sorokból (tr) áll, a sorokban th (fejléc) vagy td (adat) cellák vannak.
+href;src;alt|href = hová mutat a link; src = honnan töltődik be a kép; alt = ha a kép nem látszik, ez a szöveg jelenik meg helyette.
+required;disabled;placeholder;value|required = kötelező; disabled = letiltott; placeholder = halvány súgó, nem valódi érték; value = a tényleges érték.
+head;header;body;title|A head láthatatlan metaadatokat tartalmaz (benne a title); a header az oldal látható fejlécrésze, a body-ban van.
+div;span|A div blokkszintű (új sorba tör), a span soron belüli (inline).
+nav;header;footer;main;section;article;aside|Szemantikus elemek: ugyanúgy tárolók, mint a div, de jelentést hordoznak a keresők és a képernyőolvasók számára.
+div p;div > p|A szóköz a bármilyen mélyen lévő leszármazottat jelenti, a > csak a közvetlen gyermeket.
+container;container-fluid|container = rögzített maximális szélesség, középre igazítva; container-fluid = mindig a teljes szélesség.
+row;col;col-md-6;col-12|A row 12 oszlopra osztott: col-12 = teljes sor, col-md-6 = a sor fele közepes képernyőtől, col = egyenlő, automatikus szélesség.
+btn-primary;btn-danger;btn-success|primary = kék, danger = piros, success = zöld.
+p-3;mt-4;mx-auto|p = padding, m = margin; t, b, s, e, x, y = az oldal; a szám = a méret (0-5); mx-auto = vízszintes középre igazítás.
+text-center;text-end;text-uppercase;text-white;fw-bold|A text-* igazítást, színt vagy átalakítást ad, az fw-* a betűvastagságot.
+justify-content;align-items;flex-direction;gap;d-flex;justify-content-center|justify-content = a főtengely mentén igazít, align-items = a keresztirányú tengely mentén; a flex-direction dönti el, melyik a főtengely.
+color;background-color|A color a szöveg színe, a background-color a háttéré.
+font-size;font-family;font-weight;line-height|font-size = méret, font-family = betűtípus, font-weight = vastagság, line-height = sorköz.
+a:hover;:first-child;:root|A kettőspont (:) állapotot vagy helyzetet választ ki: :hover = az egér fölötte van, :first-child = első gyermek, :root = a gyökérelem.
+float;position;z-index|float = balra vagy jobbra úsztat; position = a pozicionálás módja; z-index = rétegsorrend (csak pozicionált elemen hat).`;
+function bg(s){s=s.toLowerCase().replace(/`/g,'');var r={},i;for(i=0;i<s.length-1;i++)r[s.substr(i,2)]=1;return r}
+function sim(a,b){var x=bg(a),y=bg(b),n=0,k;for(k in x)if(y[k])n++;return n/Math.sqrt((Object.keys(x).length*Object.keys(y).length)||1)}
+function mk(t,q,c,w,n,h,x,d){w=shuf(w);if(h)w.sort(function(a,b){return sim(b,c)-sim(a,c)});return{t:t,q:q,x:x,d:d,o:shuf([{t:c,c:1}].concat(w.slice(0,n).map(function(v){return{t:v,c:0}})))}}
+function gen(d){var L=[],all=[],n=d=='konnyu'?2:d=='nehez'?4:3,h=d=='nehez';P=[];
+G.forEach(function(g){L.push(D[g[1]].trim().split('\n').map(function(l){var p=l.split('|'),o={i:'`'+p[0]+'`',m:p[1],k:g[1]};P.push(o);return o}))});
+G.forEach(function(g,gi){var it=L[gi];it.forEach(function(x){
+all.push(mk(g[0],g[2].replace('{i}',x.i),x.m,(d=='konnyu'?P:it).filter(function(y){return y.m!=x.m}).map(function(y){return y.m}),n,h,x,0));
+if(d!='konnyu')all.push(mk(g[0],g[3].replace('{m}',x.m),x.i,it.filter(function(y){return y!==x}).map(function(y){return y.i}),n,h,x,1))})});return all}
+function nt(q,s){var x=q.x,y=null,pt=s==null?null:q.o[s].t,cl=function(v){return v.replace(/`/g,'')};
+var a='<div class="nt'+(s==null?' sk':'')+'"><h4>'+esc(x.i)+' <span class="mu">· '+KL[x.k]+'</span></h4><p>'+(x.k=='ag'?'Magyarázat':'Jelentése')+': '+esc(x.m)+(x.k=='ag'?'':'.')+'</p>';
+if(s==null)a+='<p class="tp">Ezt a kérdést kihagytad.</p>';
+else{y=q.d?P.filter(function(v){return v.k==x.k&&v.i==pt})[0]:P.filter(function(v){return v.m==pt})[0];
+if(y)a+='<p class="tp">'+(q.d?'Te ezt jelölted: '+esc(pt)+', ennek jelentése viszont: '+esc(y.m)+'.':'Amit jelöltél („'+esc(pt)+'”), az a(z) '+esc(y.i)+' jelentése.')+'</p>'}
+if(!y&&x.k=='ag'&&s!=null)a+='<p class="tp">Te ezt jelölted: '+esc(pt)+'</p>';
+var nm=[cl(x.i)].concat(y?[cl(y.i)]:[]),tl=T.trim().split('\n').filter(function(l){var p=l.split('|')[0].split(';');return nm.some(function(n){return p.indexOf(n)>=0})})[0];
+if(tl)a+='<p class="tp">💡 '+esc(tl.split('|')[1])+'</p>';return a+'</div>'}
+function notes(tp){var w=[];Q.forEach(function(q,j){var s=S.a[j];if(!(s!=null&&q.o[s].c))w.push([q,s])});
+if(!w.length)return '<section class="card"><h3 style="margin-top:0">Elemzés</h3><p class="mu">Hibátlan kör, nincs mit pótolni. Próbáld ki a nehezebb szintet is!</p></section>';
+var ws=Object.keys(tp).map(function(k){return[k,tp[k][1]-tp[k][0],tp[k][0]/tp[k][1]]}).sort(function(a,b){return a[2]-b[2]})[0];
+var h='<section class="card"><h3 style="margin-top:0">Elemzés és jegyzet</h3><p>Leggyengébb területed: <b>'+ws[0]+'</b> ('+ws[1]+' hiba). A jegyzet minden elrontott vagy kihagyott kérdésnél elmagyarázza a helyes választ, megmutatja, mivel kevered össze, és ahol van, adott hozzá megjegyzési tippet.</p></section>';
+['HTML','CSS','Bootstrap','Ágazati'].forEach(function(t){var l=w.filter(function(z){return z[0].t==t});if(!l.length)return;if(t=='Ágazati')l.sort(function(a,b){return parseInt(a[0].x.i)-parseInt(b[0].x.i)});h+='<section class="card"><h3 style="margin-top:0">'+t+' · '+l.length+' tétel</h3>'+l.map(function(z){return nt(z[0],z[1])}).join('')+'</section>'});return h}
+function rt(){var w=Q.filter(function(q,j){var s=S.a[j];return !(s!=null&&q.o[s].c)});
+Q=shuf(w).map(function(q){return{t:q.t,q:q.q,x:q.x,d:q.d,o:shuf(q.o.map(function(o){return{t:o.t,c:o.c}}))}});
+S={i:0,a:[],mode:'gyakorló',t0:Date.now(),warn:0,diff:S.diff};clearInterval(tmr);tmr=setInterval(tick,1000);tick();rq();window.scrollTo(0,0)}
+var cfg={topic:'Mind',n:25,mode:'vizsga',diff:'kozepes',set:'alap'},Q=[],S={},tmr,app=document.getElementById('app');
+function chips(g,arr){return '<div class="ch">'+arr.map(function(v){return '<button class="chip'+(cfg[g]==v[0]?' on':'')+'" data-act="cfg" data-g="'+g+'" data-v="'+v[0]+'">'+v[1]+'</button>'}).join('')+'</div>'}
+function home(){clearInterval(tmr);document.getElementById('tm').textContent='';document.getElementById('pb').style.width='0';
+app.innerHTML='<section class="card"><h1>'+(A()?'Ágazati':'Webfejlesztés kvíz')+'</h1><p class="mu">'+(A()?'Az Airsoft ágazati vizsgafeladat (1–19. pont) alapján.':'HTML, CSS és Bootstrap, ágazati alapvizsga szinten.')+' Az adatbázisban '+qs().length+' kérdés van, mindegyiknél pontosan 1 helyes válasz.</p>'+
+'<h3>Kvíz</h3>'+chips('set',[['alap','Alap'],['agazati','Ágazati']])+'<h3>Nehézség</h3>'+chips('diff',[['konnyu','Könnyű'],['kozepes','Közepes'],['nehez','Nehéz']])+'<p class="mu" style="margin-top:10px">'+(A()?DDA:DD)[cfg.diff]+'</p>'+(A()?'':'<h3>Témakör</h3>'+chips('topic',[['Mind','Minden'],['HTML','HTML'],['CSS','CSS'],['Bootstrap','Bootstrap']]))+
+'<h3>Kérdések száma</h3>'+chips('n',[[10,'10'],[25,'25'],[50,'50'],[100,'100'],[999,'Összes']])+
+'<h3>Mód</h3>'+chips('mode',[['vizsga','Vizsga (kiértékelés a végén)'],['gyakorló','Gyakorló (azonnali visszajelzés)']])+
+'<p style="margin-top:24px"><button class="pri" data-act="start">Kvíz indítása</button></p></section>'}
+function start(){var p=qs().filter(function(q){return A()||cfg.topic=='Mind'||q.t==cfg.topic});Q=shuf(p).slice(0,cfg.n);
+S={i:0,a:[],mode:cfg.mode,t0:Date.now(),warn:0,diff:cfg.diff};clearInterval(tmr);tmr=setInterval(tick,1000);tick();rq()}
+function fmt(ms){var s=Math.floor(ms/1000);return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function tick(){document.getElementById('tm').textContent=fmt(Date.now()-S.t0)}
+function cnt(){return S.a.filter(function(x){return x!=null}).length}
+function rq(){var q=Q[S.i],a=S.a[S.i],pr=S.mode=='gyakorló',lock=pr&&a!=null;
+var h='<section class="card"><div class="meta"><span class="badge">'+q.t+'</span><span>'+(S.i+1)+' / '+Q.length+'</span></div><h2>'+esc(q.q)+'</h2>';
+q.o.forEach(function(o,k){var c='opt';if(lock){if(o.c)c+=' ok';else if(k==a)c+=' bad'}else if(k==a)c+=' sel';
+h+='<button class="'+c+'" data-act="opt" data-k="'+k+'"'+(lock?' disabled':'')+'><i>'+'ABCDE'[k]+'</i><span>'+esc(o.t)+'</span></button>'});
+if(lock)h+='<p class="fb '+(q.o[a].c?'ok':'no')+'">'+(q.o[a].c?'Helyes!':'Nem jó, a helyes válasz zölddel látszik.')+'</p>';
+var last=S.i==Q.length-1;
+h+='<div class="nav"><button class="sec" data-act="go" data-i="'+(S.i-1)+'"'+(S.i?'':' disabled')+'>← Előző</button>'+(last?'<button class="pri" data-act="fin">Befejezés</button>':'<button class="pri" data-act="go" data-i="'+(S.i+1)+'">Következő →</button>')+'</div>';
+if(S.warn)h+='<p class="fb no">Még '+(Q.length-cnt())+' megválaszolatlan kérdés van. A Befejezés gombra kattintva így is kiértékelhetsz.</p>';
+h+='</section><section class="card"><h3 style="margin-top:0">Kérdések ('+cnt()+' / '+Q.length+' megválaszolva)</h3><div class="map">'+Q.map(function(x,j){var s=S.a[j],c='mp'+(j==S.i?' cur':'');if(s!=null)c+=pr?(x.o[s].c?' ok':' bad'):' dn';return '<button class="'+c+'" data-act="go" data-i="'+j+'">'+(j+1)+'</button>'}).join('')+'</div></section>';
+app.innerHTML=h;document.getElementById('pb').style.width=(cnt()/Q.length*100)+'%'}
+function fin(){clearInterval(tmr);var ms=Date.now()-S.t0,ok=0,tp={};
+Q.forEach(function(q,j){var s=S.a[j],r=s!=null&&q.o[s].c;if(r)ok++;var kk=q.x.k=='ag'?q.x.g:KL[q.x.k];tp[kk]=tp[kk]||[0,0];tp[kk][1]++;if(r)tp[kk][0]++});
+var p=ok/Q.length*100,g=p>=85?5:p>=70?4:p>=55?3:p>=40?2:1;S.ok=ok;S.ms=ms;
+var h='<section class="card" style="text-align:center"><p class="mu">Eredmény</p><div class="big">'+ok+' / '+Q.length+'</div><p class="mu">'+Math.round(p)+'% · érdemjegy: <b>'+g+'</b> · nehézség: '+DN[S.diff]+'</p><div class="grid"><div class="st"><b>'+ok+'</b>jó válasz</div><div class="st"><b>'+(Q.length-ok)+'</b>rossz vagy kihagyott</div><div class="st"><b>'+fmt(ms)+'</b>idő</div></div>';
+h+='<div style="text-align:left">';Object.keys(tp).sort(function(a,b){return(parseInt(a)||0)-(parseInt(b)||0)}).forEach(function(k){var v=tp[k];h+='<div class="tb"><span>'+k+'</span><div class="bar"><i style="width:'+(v[0]/v[1]*100)+'%"></i></div><span>'+v[0]+' / '+v[1]+'</span></div>'});
+h+='</div><div class="nav" style="justify-content:center"><button class="pri" data-act="home">Új kvíz</button><button class="sec" data-act="rv" data-v="0">Összes kérdés</button><button class="sec" data-act="rv" data-v="1">Csak a hibák</button>'+(ok<Q.length?'<button class="sec" data-act="rt">Hibák újragyakorlása</button>':'')+'</div></section>'+notes(tp)+'<div id="rv"></div>';
+app.innerHTML=h;document.getElementById('pb').style.width='100%';document.getElementById('tm').textContent=fmt(ms);window.scrollTo(0,0)}
+function rv(only){var h='';Q.forEach(function(q,j){var s=S.a[j],r=s!=null&&q.o[s].c;if(only&&r)return;
+h+='<section class="card rv"><div class="meta"><span class="badge">'+q.t+'</span><span>'+(j+1)+'. kérdés · '+(r?'helyes':s==null?'kihagyva':'hibás')+'</span></div><h2>'+esc(q.q)+'</h2>';
+q.o.forEach(function(o,k){h+='<div class="opt '+(o.c?'ok':k==s?'bad':'')+'"><i>'+'ABCDE'[k]+'</i><span>'+esc(o.t)+(k==s?' <b>(a te válaszod)</b>':'')+'</span></div>'});h+='</section>'});
+document.getElementById('rv').innerHTML=h||'<section class="card"><p class="mu">Nincs hibás válasz, szép munka!</p></section>';document.getElementById('rv').scrollIntoView()}
+app.addEventListener('click',function(e){var b=e.target.closest('button[data-act]');if(!b)return;var a=b.dataset.act;
+if(a=='cfg'){var v=b.dataset.v;cfg[b.dataset.g]=isNaN(+v)?v:+v;home()}
+else if(a=='start')start();
+else if(a=='opt'){S.a[S.i]=+b.dataset.k;rq()}
+else if(a=='go'){S.i=+b.dataset.i;rq();window.scrollTo(0,0)}
+else if(a=='fin'){if(cnt()<Q.length&&!S.warn){S.warn=1;rq()}else fin()}
+else if(a=='rv')rv(b.dataset.v=='1');
+else if(a=='rt')rt();
+else if(a=='home')home()});
+home();
+</script>
+<script>
+(function(){var c=document.getElementById('snow'),x=c.getContext('2d'),b=document.getElementById('sn'),W,H,F=[],wind=0,raf,
+on=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fl(i){var z=Math.random();return{x:Math.random()*W,y:i?Math.random()*H:-10,r:1+z*2.8,v:.4+z*1.3,p:Math.random()*6.28,s:.5+Math.random()*1.5,z:z}}
+function rs(){var r=devicePixelRatio||1,n;W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);n=Math.round(Math.min(170,W*H/9000));while(F.length<n)F.push(fl(1));F.length=n}
+function fr(){x.clearRect(0,0,W,H);x.fillStyle='#fff';F.forEach(function(f){f.p+=.012*f.s;f.x+=Math.sin(f.p)*.4*f.s+wind*(.3+f.z);f.y+=f.v;
+if(f.y>H+10){f.y=-10;f.x=Math.random()*W}if(f.x<-20)f.x=W+20;if(f.x>W+20)f.x=-20;
+x.globalAlpha=.3+f.z*.6;x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()});if(on)raf=requestAnimationFrame(fr)}
+function set(){b.setAttribute('aria-pressed',on);cancelAnimationFrame(raf);if(on)fr();else x.clearRect(0,0,W,H)}
+b.onclick=function(){on=!on;set()};
+addEventListener('resize',rs);addEventListener('pointermove',function(e){wind=(e.clientX/W-.5)*1.2});
+rs();set()})();
+</script>
+</body>
+</html>
